@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server"; import { newsletterSchema } from "@/lib/validation"; import { saveSubmission } from "@/services/submissions";
+export async function POST(req:Request){try{let payload: unknown;try{payload=await req.json();}catch{payload=Object.fromEntries(await req.formData());}const data=newsletterSchema.parse(payload);await saveSubmission("newsletter",data);return NextResponse.json({success:true},{status:201});}catch(error){return NextResponse.json({success:false,error:"Please provide a valid email."},{status:400});}}

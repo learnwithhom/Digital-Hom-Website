@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <section className="section flex min-h-[70vh] flex-col justify-center"><p className="eyebrow">404 / Signal lost</p><h1 className="heading mt-5">This page does not exist.</h1><p className="copy mt-6">The path may have moved, but the next strategic move is still clear.</p><Link href="/" className="button-primary mt-10 w-fit">Return home</Link></section>; }

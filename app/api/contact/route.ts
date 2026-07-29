@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server"; import { contactSchema } from "@/lib/validation"; import { saveSubmission } from "@/services/submissions";
+export async function POST(req:Request){try{const data=contactSchema.parse(await req.json());const result=await saveSubmission("contact",data);return NextResponse.json({success:true,id:result.id},{status:201});}catch(error){return NextResponse.json({success:false,error:"Please provide valid contact details."},{status:400});}}
